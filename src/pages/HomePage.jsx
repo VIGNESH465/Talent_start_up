@@ -150,8 +150,8 @@ export function HomePage() {
                       >
                         <defs>
                           <linearGradient id="applicantsFill" x1="0" y1="0" x2="0" y2="1">
-                            <stop offset="5%" stopColor="#2563eb" stopOpacity={0.25} />
-                            <stop offset="95%" stopColor="#2563eb" stopOpacity={0} />
+                            <stop offset="5%" stopColor="#059669" stopOpacity={0.25} />
+                            <stop offset="95%" stopColor="#059669" stopOpacity={0} />
                           </linearGradient>
                           <linearGradient id="interviewsFill" x1="0" y1="0" x2="0" y2="1">
                             <stop offset="5%" stopColor="#059669" stopOpacity={0.25} />
@@ -172,7 +172,7 @@ export function HomePage() {
                           type="monotone"
                           dataKey="applicants"
                           name="Applicants"
-                          stroke="#2563eb"
+                          stroke="#059669"
                           strokeWidth={2}
                           fill="url(#applicantsFill)"
                         />
@@ -252,7 +252,7 @@ export function HomePage() {
                         fontSize: '12px',
                       }}
                     />
-                    <Bar dataKey="filled" name="Roles Filled" fill="#2563eb" radius={[4, 4, 0, 0]} />
+                    <Bar dataKey="filled" name="Roles Filled" fill="#059669" radius={[4, 4, 0, 0]} />
                     <Bar dataKey="openRoles" name="Open Roles" fill="#94a3b8" radius={[4, 4, 0, 0]} />
                   </BarChart>
                 </ResponsiveContainer>
