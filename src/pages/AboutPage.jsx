@@ -1,6 +1,4 @@
-import { Link } from 'react-router-dom';
 import {
-  ArrowRight,
   Award,
   Code2,
   Compass,
@@ -9,7 +7,6 @@ import {
   Users,
 } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/ui/button';
 import {
   Card,
   CardContent,
@@ -91,16 +88,8 @@ export function AboutPage() {
           <p className="text-sm leading-relaxed text-muted-foreground">
             Whether an organization hires five specialists a year or fifty engineers a
             quarter, the front-end experience sets the tone for employer brand. Our clean
-            layout keeps navigation effortless across Home, About, Process, Comments, and
-            Contact.
+            layout keeps the recruitment experience clear and focused.
           </p>
-          <div className="pt-2">
-            <Button asChild>
-              <Link to="/process">
-                See the Hiring Process <ArrowRight className="h-4 w-4" />
-              </Link>
-            </Button>
-          </div>
         </div>
         <div className="grid grid-cols-2 gap-4 lg:col-span-5">
           {[

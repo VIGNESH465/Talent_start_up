@@ -1,15 +1,11 @@
 import { useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
-import { Briefcase, Menu, X, ArrowRight } from 'lucide-react';
-import { Button } from '@/components/ui/button';
+import { Briefcase, Menu, X } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 const NAV_ITEMS = [
   { label: 'Home', to: '/' },
   { label: 'About', to: '/about' },
-  { label: 'Process & How to Use', to: '/process' },
-  { label: 'Comments', to: '/comments' },
-  { label: 'Contact', to: '/contact' },
 ];
 
 export function Navbar() {
@@ -52,26 +48,14 @@ export function Navbar() {
           ))}
         </nav>
 
-        <div className="hidden items-center gap-2 md:flex">
-          <Button asChild variant="outline" size="sm">
-            <Link to="/process">Guide</Link>
-          </Button>
-          <Button asChild size="sm">
-            <Link to="/contact">
-              Request Demo <ArrowRight className="h-3.5 w-3.5" />
-            </Link>
-          </Button>
-        </div>
-
-        <Button
-          variant="ghost"
-          size="icon"
-          className="md:hidden"
+        <button
+          type="button"
+          className="rounded-md p-2 text-foreground md:hidden"
           onClick={() => setMobileOpen((prev) => !prev)}
           aria-label="Toggle navigation menu"
         >
           {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-        </Button>
+        </button>
       </div>
 
       {mobileOpen && (
@@ -95,11 +79,6 @@ export function Navbar() {
                 {item.label}
               </NavLink>
             ))}
-            <Button asChild className="mt-2 w-full" size="sm">
-              <Link to="/contact" onClick={() => setMobileOpen(false)}>
-                Request Demo
-              </Link>
-            </Button>
           </nav>
         </div>
       )}

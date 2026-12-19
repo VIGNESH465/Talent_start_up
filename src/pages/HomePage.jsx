@@ -104,16 +104,6 @@ export function HomePage() {
                 clean interface. Track hiring pipelines, review structured feedback, and
                 guide applicants from first application to final offer.
               </p>
-              <div className="flex flex-wrap items-center gap-3 pt-1">
-                <Button asChild size="lg">
-                  <Link to="/process">
-                    Explore How It Works <ArrowRight className="h-4 w-4" />
-                  </Link>
-                </Button>
-                <Button asChild variant="outline" size="lg">
-                  <Link to="/comments">Read Community Comments</Link>
-                </Button>
-              </div>
               <div className="flex flex-wrap items-center gap-6 pt-2 text-sm text-muted-foreground">
                 <span className="flex items-center gap-1.5">
                   <CheckCircle2 className="h-4 w-4 text-emerald-600" />
@@ -364,15 +354,10 @@ export function HomePage() {
                     <span>{role.type}</span>
                     <span className="font-semibold text-foreground">{role.salary}</span>
                   </div>
-                  <div className="mt-5 flex items-center justify-between border-t pt-4">
+                  <div className="mt-5 flex items-center border-t pt-4">
                     <span className="text-xs text-muted-foreground">
                       {role.applicants} candidates in pipeline
                     </span>
-                    <Button asChild size="sm" variant="outline">
-                      <Link to="/contact">
-                        Inquire / Apply <ArrowRight className="h-3.5 w-3.5" />
-                      </Link>
-                    </Button>
                   </div>
                 </CardContent>
               </Card>
