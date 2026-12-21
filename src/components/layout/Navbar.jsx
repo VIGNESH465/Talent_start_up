@@ -1,105 +1,96 @@
+import { NavLink, Link } from 'react-router-dom';
+import { Film, Home, Compass, PlusSquare, Users, Briefcase, User, LogOut, Menu, X } from 'lucide-react';
 import { useState } from 'react';
-import { Link, NavLink } from 'react-router-dom';
-import { Briefcase, Menu, X, ArrowRight } from 'lucide-react';
-import { Button } from '@/components/ui/button';
-import { cn } from '@/lib/utils';
+import { useAuth } from '../../context/AuthContext';
+import { cn } from '../../lib/utils';
 
-const NAV_ITEMS = [
-  { label: 'Home', to: '/' },
-  { label: 'About', to: '/about' },
-  { label: 'Process & How to Use', to: '/process' },
-  { label: 'Comments', to: '/comments' },
-  { label: 'Contact', to: '/contact' },
+const navItems = [
+  { to: '/', label: 'Home', icon: Home },
+  { to: '/explore', label: 'Explore', icon: Compass },
+  { to: '/create', label: 'Create Post', icon: PlusSquare },
+  { to: '/connections', label: 'Connections', icon: Users },
+  { to: '/hiring', label: 'Hiring', icon: Briefcase },
+  { to: '/profile', label: 'Profile', icon: User },
 ];
 
 export function Navbar() {
-  const [mobileOpen, setMobileOpen] = useState(false);
+  const { currentUser, logout } = useAuth();
+  const [open, setOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-40 w-full border-b bg-card/90 backdrop-blur supports-[backdrop-filter]:bg-card/75">
-      <div className="container flex h-16 items-center justify-between">
+    <header className="sticky top-0 z-40 border-b border-white/10 bg-[#0f0f0f]/90 backdrop-blur">
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6">
         <Link to="/" className="flex items-center gap-2.5">
-          <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary text-primary-foreground shadow-sm">
-            <Briefcase className="h-5 w-5" />
+          <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-brand text-black">
+            <Film className="h-5 w-5" />
           </div>
-          <div className="flex flex-col">
-            <span className="font-heading text-base font-bold leading-none text-foreground">
-              TalentBridge
-            </span>
-            <span className="text-[11px] font-medium text-muted-foreground">
-              Recruitment Suite
-            </span>
+          <div className="leading-none">
+            <span className="block font-heading text-lg font-bold text-white">TalentUp</span>
+            <span className="text-[10px] font-medium tracking-wide text-gray-400">SHORT-FILM NETWORK</span>
           </div>
         </Link>
 
-        <nav className="hidden items-center gap-1 md:flex" aria-label="Main navigation">
-          {NAV_ITEMS.map((item) => (
+        <nav className="hidden items-center gap-1 lg:flex">
+          {navItems.map(({ to, label, icon: Icon }) => (
             <NavLink
-              key={item.to}
-              to={item.to}
-              end={item.to === '/'}
+              key={to}
+              to={to}
+              end={to === '/'}
               className={({ isActive }) =>
                 cn(
-                  'rounded-md px-3.5 py-2 text-sm font-medium transition-colors',
-                  isActive
-                    ? 'bg-primary/10 text-primary'
-                    : 'text-muted-foreground hover:bg-secondary hover:text-foreground'
+                  'flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium transition',
+                  isActive ? 'bg-white/10 text-brand' : 'text-gray-300 hover:bg-white/5 hover:text-white'
                 )
               }
             >
-              {item.label}
+              <Icon className="h-4 w-4" />
+              {label}
             </NavLink>
           ))}
         </nav>
 
-        <div className="hidden items-center gap-2 md:flex">
-          <Button asChild variant="outline" size="sm">
-            <Link to="/process">Guide</Link>
-          </Button>
-          <Button asChild size="sm">
-            <Link to="/contact">
-              Request Demo <ArrowRight className="h-3.5 w-3.5" />
-            </Link>
-          </Button>
+        <div className="hidden items-center gap-3 lg:flex">
+          {currentUser && (
+            <span className="text-sm text-gray-400">
+              Hi, <span className="font-medium text-gray-200">{currentUser.name.split(' ')[0]}</span>
+            </span>
+          )}
+          <button onClick={logout} className="btn-secondary !px-3 !py-2">
+            <LogOut className="h-4 w-4" /> Logout
+          </button>
         </div>
 
-        <Button
-          variant="ghost"
-          size="icon"
-          className="md:hidden"
-          onClick={() => setMobileOpen((prev) => !prev)}
-          aria-label="Toggle navigation menu"
-        >
-          {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-        </Button>
+        <button className="btn-ghost lg:hidden" onClick={() => setOpen((v) => !v)} aria-label="Toggle menu">
+          {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+        </button>
       </div>
 
-      {mobileOpen && (
-        <div className="border-t bg-card px-6 py-4 md:hidden">
+      {open && (
+        <div className="border-t border-white/10 bg-[#121212] px-4 py-3 lg:hidden">
           <nav className="flex flex-col gap-1">
-            {NAV_ITEMS.map((item) => (
+            {navItems.map(({ to, label, icon: Icon }) => (
               <NavLink
-                key={item.to}
-                to={item.to}
-                end={item.to === '/'}
-                onClick={() => setMobileOpen(false)}
+                key={to}
+                to={to}
+                end={to === '/'}
+                onClick={() => setOpen(false)}
                 className={({ isActive }) =>
                   cn(
-                    'rounded-md px-3 py-2 text-sm font-medium transition-colors',
-                    isActive
-                      ? 'bg-primary/10 text-primary'
-                      : 'text-muted-foreground hover:bg-secondary hover:text-foreground'
+                    'flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium',
+                    isActive ? 'bg-white/10 text-brand' : 'text-gray-300 hover:bg-white/5 hover:text-white'
                   )
                 }
               >
-                {item.label}
+                <Icon className="h-4 w-4" />
+                {label}
               </NavLink>
             ))}
-            <Button asChild className="mt-2 w-full" size="sm">
-              <Link to="/contact" onClick={() => setMobileOpen(false)}>
-                Request Demo
-              </Link>
-            </Button>
+            <button
+              onClick={() => { logout(); setOpen(false); }}
+              className="mt-2 flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-red-300 hover:bg-white/5"
+            >
+              <LogOut className="h-4 w-4" /> Logout
+            </button>
           </nav>
         </div>
       )}

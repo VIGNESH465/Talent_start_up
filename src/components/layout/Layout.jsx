@@ -1,22 +1,16 @@
-import { useEffect } from 'react';
-import { Outlet, useLocation } from 'react-router-dom';
+import { Outlet } from 'react-router-dom';
 import { Navbar } from './Navbar';
-import { Footer } from './Footer';
 
 export function Layout() {
-  const { pathname } = useLocation();
-
-  useEffect(() => {
-    window.scrollTo({ top: 0, behavior: 'instant' });
-  }, [pathname]);
-
   return (
-    <div className="flex min-h-screen flex-col">
+    <div className="min-h-screen bg-[#0f0f0f] text-gray-100">
       <Navbar />
-      <main className="flex-1">
+      <main className="mx-auto w-full max-w-7xl px-4 py-6 sm:px-6 sm:py-8">
         <Outlet />
       </main>
-      <Footer />
+      <footer className="border-t border-white/10 py-6 text-center text-xs text-gray-500">
+        © {new Date().getFullYear()} TalentUp · Built for short-film creators and film professionals.
+      </footer>
     </div>
   );
 }
